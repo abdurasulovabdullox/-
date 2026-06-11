@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Абдурасулов Абдулло — Создаю цифровые миры</title>
+  <meta name="description" content="Frontend-разработчик — React, Next.js, TypeScript. Иммерсивное 3D-портфолио." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio/styles.css" />
+
+  <!-- Three.js as ES modules via import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- loader -->
+  <div class="loader" id="loader">
+    <div class="lt">Загрузка опыта</div>
+    <div class="pct">00</div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <!-- background depth + grain -->
+  <div class="bg-deco"></div>
+  <div class="grain"></div>
+
+  <!-- the fixed 3D centerpiece canvas (driven by scene.js) -->
+  <canvas id="webgl"></canvas>
+
+  <!-- React UI mounts here -->
+  <div id="root"></div>
+
+  <!-- 3D scene (module, self-contained WebGL pipeline) -->
+  <script type="module" src="portfolio/scene.js"></script>
+
+  <!-- image-slot web component for project shots -->
+  <script src="portfolio/image-slot.js"></script>
+
+  <!-- React + Babel (pinned) -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <!-- UI + motion layer -->
+  <script type="text/babel" data-presets="react" src="portfolio/app.jsx"></script>
+</body>
+</html>
